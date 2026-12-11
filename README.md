@@ -13,9 +13,22 @@
 | `refs/` | 階段 0 的 30~40 秒參考拼接檔、`list.txt` | 否 |
 | `outputs/` | `.speaker.safetensors`、測試音訊 | 否 |
 | `scripts/` | 資料整理腳本 | 是 |
-| `third_party/` | clone 的 `Aratako/Irodori-TTS` | 否 |
+| `third_party/` | clone 的 `Aratako/Irodori-TTS`（含自己的 `.venv`） | 否 |
+| `AI_models/` | 下載的模型權重（v5-Small、v5-Small-MF、Semantic-DACVAE） | 否 |
 
 ## 環境
 
-- Python 3.12+、`uv`、`ffmpeg`；GPU 走 `cu128`。
-- `third_party/Irodori-TTS` 尚未 clone（待資料備齊後再 `uv sync --extra cu128`）。
+- Python 3.12、`uv`、`ffmpeg`；GPU 走 `cu128`（torch 2.10.0+cu128）。
+- Irodori-TTS 環境：`cd third_party/Irodori-TTS && uv sync --extra cu128`（已完成）。
+- `scripts/` 只用標準函式庫，用任何 Python 3.12 執行即可。
+
+## 資料整理
+
+每個 `data/clips/xxx.wav`（PCM wav）搭配同名 `xxx.txt`（UTF-8 逐字稿）。
+
+```bash
+# 1. 產生 prepare_manifest.py 的輸入 JSONL（文字正規化由官方腳本處理）
+python scripts/build_dataset.py            # → data/manifests/dataset.jsonl
+# 2. 階段 0：30~40 秒參考音
+python scripts/make_ref.py                 # → refs/ref_35s_concat.wav、refs/ref_35s_list.txt
+```

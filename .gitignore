@@ -9,3 +9,4 @@ __pycache__/
 /refs/*
 /outputs/*
 !.gitkeep
+/AI_models/*
