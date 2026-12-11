@@ -1,0 +1,6 @@
+[project]
+name = "rushia-voice"
+version = "0.1.0"
+description = "Rushia 聲線克隆（Irodori-TTS-v5-Small Speaker Inversion）資料整理與腳本"
+requires-python = ">=3.12"
+dependencies = []

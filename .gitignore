@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.env
+
+# 大型／可重建內容不進版控，只保留資料夾結構
+/third_party/*
+/data/raw/*
+/data/clips/*
+/refs/*
+/outputs/*
+!.gitkeep
