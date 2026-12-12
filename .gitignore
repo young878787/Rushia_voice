@@ -6,6 +6,8 @@ __pycache__/
 /third_party/*
 /data/raw/*
 /data/clips/*
+/data/latents/
+/data/manifests/train_manifest.jsonl
 /refs/*
 /outputs/*
 !.gitkeep
