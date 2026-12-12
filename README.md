@@ -23,7 +23,6 @@
 | `data/latents/` | `prepare_manifest.py` 編碼出的 latent | 否 |
 | `data/eval/` | 評測用固定測試句（5 句與長文） | 是 |
 | `refs/` | 階段 0 的 30~40 秒參考拼接檔、`list.txt` | 否 |
-| `voices/` | 定案的聲線 embedding、訓練設定與 `voices.json`（只留本地） | 否 |
 | `outputs/` | 訓練 checkpoint、測試與評測音訊 | 否 |
 | `scripts/` | 資料整理與評測腳本 | 是 |
 | `third_party/` | clone 的 `Aratako/Irodori-TTS`（含自己的 `.venv`） | 否 |
@@ -57,7 +56,6 @@ python scripts/make_ref.py --metadata D:/TTSizer/output/metadata/master_metadata
 
 官方食譜 `configs/train_v5_small_speaker_inversion.yaml`（3000 步、batch 16、AdamW、lr 0.01），不帶 caption 與 `speaker_id`。資料為 TTSizer 的 neutral T1，11631 段、18 小時。RTX 5060 Ti 16GB 約 1.2~1.4 秒／步，峰值顯存 11.4GB，全程約 1 小時。
 
-主觀試聽定案 **step 1250**：`voices/rushia.step1250.speaker.safetensors`（訓練設定同目錄；聲線檔不進 git，只存在本機）。
 
 ## 推理
 
