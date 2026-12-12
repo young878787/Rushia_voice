@@ -10,6 +10,7 @@ __pycache__/
 /data/manifests/train_manifest.jsonl
 /data/manifests/*.irodori_index.pt
 /refs/*
+/voices/
 /outputs/*
 !.gitkeep
 /AI_models/*
