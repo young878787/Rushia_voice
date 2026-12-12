@@ -8,6 +8,7 @@ __pycache__/
 /data/clips/*
 /data/latents/
 /data/manifests/train_manifest.jsonl
+/data/manifests/*.irodori_index.pt
 /refs/*
 /outputs/*
 !.gitkeep
