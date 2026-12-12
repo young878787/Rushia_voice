@@ -27,8 +27,11 @@
 每個 `data/clips/xxx.wav`（PCM wav）搭配同名 `xxx.txt`（UTF-8 逐字稿）。
 
 ```bash
+# 0. 從 TTSizer 清單以硬連結接入（不複製；需同一 NTFS 磁碟區）
+python scripts/link_clips.py --list D:/TTSizer/output/manifests/neutral_T1.list --root D:/TTSizer
 # 1. 產生 prepare_manifest.py 的輸入 JSONL（文字正規化由官方腳本處理）
 python scripts/build_dataset.py            # → data/manifests/dataset.jsonl
-# 2. 階段 0：30~40 秒參考音
-python scripts/make_ref.py                 # → refs/ref_35s_concat.wav、refs/ref_35s_list.txt
+# 2. 階段 0：30~40 秒參考音（給 --metadata 依 cos_sim 排序挑，否則隨機）
+python scripts/make_ref.py --metadata D:/TTSizer/output/metadata/master_metadata.jsonl
+                                           # → refs/ref_35s_concat.wav、refs/ref_35s_list.txt
 ```
