@@ -86,7 +86,7 @@ uv run --no-sync python infer.py \
 
 ## 情緒與語氣標籤手冊
 
-出處是官方文件，全文與更多範例看 `third_party/Irodori-TTS/docs/`：[inference.md](third_party/Irodori-TTS/docs/inference.md#tags)（規則）、[tag_examples.md](third_party/Irodori-TTS/docs/tag_examples.md)（約 100 句完整範例）、[tags.csv](third_party/Irodori-TTS/docs/tags.csv)（常用描述與頻率分級，tier 1 最常見、最可靠）。
+出處是官方文件，全文與更多範例看 `third_party/Irodori-TTS/docs/`：[inference.md](third_party/Irodori-TTS/docs/inference.md#tags)（規則）、[tag_examples.md](third_party/Irodori-TTS/docs/tag_examples.md)（約 100 句完整範例）、[tags.csv](third_party/Irodori-TTS/docs/tags.csv)（常用描述與頻率分級，tier 1 最常見、最可靠）。完整整理（全部官方範例、tier 1 分類、正規化與切句的實測行為）見 [docs/guides/voice-tags.md](docs/guides/voice-tags.md)。
 
 ### 三種控制方式
 
